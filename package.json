@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "check": "tsc --noEmit && eslint --max-warnings 0 . && prettier --check .",
+    "check": "next typegen && tsc --noEmit && eslint --max-warnings 0 . && prettier --check .",
     "format": "prettier --write ."
   },
   "prettier": {
