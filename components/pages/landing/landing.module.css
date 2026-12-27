@@ -1,0 +1,459 @@
+.page {
+  --ink: #10151c;
+  --muted: #3f4a58;
+  background: #f2f5f7;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+.page p,
+.page ol {
+  margin: 0;
+}
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid #ffc107;
+  outline-offset: 3px;
+}
+.page h2 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.header,
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 20px;
+}
+.header nav {
+  gap: 0 28px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header a:hover {
+  color: #3657d6;
+}
+.brand {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: clamp(40px, 6vw, 84px) clamp(48px, 6vw, 80px);
+}
+.hero h1 {
+  max-width: 1080px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(42px, 7.2vw, 98px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hero p {
+  max-width: 620px;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.hero a,
+.jobs a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.hero a:hover,
+.jobs a:hover {
+  color: #3657d6;
+}
+
+.systemDesign {
+  background: #3657d6;
+  color: #fff;
+}
+.kidhub {
+  background: #bdebfa;
+  color: #17324d;
+}
+.fairyTale {
+  background: #1c6b4c;
+  color: #fbf6ec;
+}
+.bigguard {
+  background: #0b0f19;
+  color: #eef0ff;
+  overflow: clip;
+}
+
+.tiles {
+  display: grid;
+}
+@media (min-width: 620px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  .tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.tiles a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 400px;
+  padding: 32px clamp(20px, 3vw, 40px);
+}
+.tiles a:focus-visible {
+  outline-offset: -6px;
+}
+.tiles svg,
+.tiles img {
+  align-self: center;
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.tiles a:hover svg,
+.tiles a:hover img {
+  transform: translateY(-8px);
+}
+.tiles span {
+  font-size: 17px;
+}
+.tiles strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.page .kidhub :is(h2, h3, strong) {
+  font-family: var(--font-kid), system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.page .fairyTale :is(h2, strong) {
+  font-family: var(--font-tale), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.page .bigguard :is(h2, strong) {
+  font-family: var(--font-guard), system-ui, sans-serif;
+}
+.page .tiles .kidhub strong {
+  font-family: var(--font-kid), system-ui, sans-serif;
+  font-weight: 900;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 48px clamp(40px, 6vw, 88px);
+  align-items: start;
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.copy p {
+  max-width: 510px;
+}
+
+.systemDesign .columns {
+  padding-bottom: 0;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
+  background: #fff;
+  color: #2440ae;
+  font-weight: 600;
+}
+.button:hover {
+  background: #e8edff;
+}
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 18px;
+  background: #fff;
+  color: #1b1f2a;
+}
+.question h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.answers button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 2px solid #cdd3e0;
+  border-radius: 12px;
+  font-size: 17px;
+  line-height: 1.35;
+  text-align: left;
+}
+.answers button:hover {
+  border-color: #3657d6;
+}
+.answers button[data-result='right'] {
+  border-color: #1d8348;
+  background: #e2f4e9;
+}
+.answers button[data-result='wrong'] {
+  border-color: #c4352b;
+  background: #fbe6e3;
+}
+.answers strong {
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.note {
+  min-height: 78px;
+  font-size: 16px;
+  color: #4a5263;
+}
+.roadmapShot {
+  padding-top: clamp(48px, 6vw, 80px);
+}
+.roadmapShot img {
+  width: 100%;
+  height: clamp(300px, 41vw, 555px);
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 16px 16px 0 0;
+}
+
+.kidhub > .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  padding-block: clamp(64px, 8vw, 112px);
+}
+.kidIntro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 24px clamp(40px, 6vw, 88px);
+  align-items: end;
+}
+.kidIntro p {
+  max-width: 540px;
+}
+.kidhub .button {
+  color: #17324d;
+}
+.kidShot {
+  width: 100%;
+  height: auto;
+  border: 6px solid #fff;
+  border-radius: 28px;
+}
+.kidFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 32px 48px;
+}
+.kidFacts > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.kidFacts img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.kidFacts h3 {
+  margin-bottom: 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.kidFacts p {
+  font-size: 17px;
+}
+
+.fairyTale .columns {
+  align-items: center;
+}
+.fairyTale .button {
+  color: #14532d;
+}
+.taleShot {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+.bigguard .columns {
+  align-items: center;
+}
+.quiet,
+.tiles .bigguard span {
+  color: #c3c7d8;
+}
+.tiles .bigguard strong {
+  color: #eef0ff;
+}
+.warning {
+  padding-top: 20px;
+  border-top: 1px solid #2c354d;
+  font-size: 16px;
+  color: #ffb95f;
+}
+.guardShots {
+  position: relative;
+  padding-bottom: 48px;
+}
+.guardShots img:first-child {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2.5;
+  object-fit: cover;
+  object-position: left top;
+  border: 1px solid #2c354d;
+  border-radius: 14px;
+}
+.guardShots img:last-child {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36%;
+  height: auto;
+  border: 5px solid #26314d;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px #05070c;
+}
+
+.photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.jobs {
+  padding: 0;
+  list-style: none;
+}
+.jobs li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 26px 0;
+  border-top: 1px solid #b9c3cc;
+}
+.jobs li:first-child {
+  border-top: 2px solid var(--ink);
+}
+.jobs li:last-child {
+  border-bottom: 1px solid #b9c3cc;
+}
+.jobs span {
+  flex: 0 0 72px;
+  font-weight: 600;
+}
+.jobs li > div {
+  flex: 1 1 280px;
+}
+.jobs h3 {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.jobs p {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.footer {
+  background: #ffc107;
+}
+.footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-block: clamp(48px, 6vw, 80px);
+}
+.footer p {
+  max-width: 640px;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.footer > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiles svg,
+  .tiles img {
+    transition: none;
+  }
+  .tiles a:hover svg,
+  .tiles a:hover img {
+    transform: none;
+  }
+}

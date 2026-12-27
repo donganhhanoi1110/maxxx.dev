@@ -1,0 +1,24 @@
+name: maxxx-dev
+
+services:
+  web:
+    build: .
+    image: maxxx-dev:local
+    restart: unless-stopped
+    # Loopback only: a tunnel or reverse proxy adds HTTPS.
+    ports:
+      - '127.0.0.1:${SITE_PORT:-8024}:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'

@@ -1,0 +1,9 @@
+*
+!app
+!components
+!deploy
+!public
+!next.config.mjs
+!package.json
+!package-lock.json
+!tsconfig.json
